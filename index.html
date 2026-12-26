@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lingua Latina | Learn Latin</title>
+<style>
+:root {
+  --paper:#f3e8cf;
+  --dark:#30251b;
+  --red:#873c2e;
+  --gold:#a77b38;
+  --light:#fff9ec;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--dark);
+  font-family:Georgia,"Times New Roman",serif;
+}
+header {
+  background:#30251b;
+  color:#f3e8cf;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  border-bottom:4px solid var(--gold);
+}
+.brand {font-size:25px;letter-spacing:2px}
+nav {display:flex;flex-wrap:wrap;gap:15px}
+nav button {
+  background:none;border:0;color:#f3e8cf;
+  cursor:pointer;font:inherit;font-size:14px;
+}
+nav button:hover {color:#e6bd76}
+.hero {
+  text-align:center;
+  padding:85px 20px;
+  background:linear-gradient(#392a1d99,#392a1d99),
+  url("https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1600")
+  center/cover;
+  color:#fff4df;
+}
+.hero h1 {font-size:clamp(38px,7vw,66px);margin:0 0 15px}
+.hero p {font-size:19px}
+.hero button,.action {
+  background:var(--red);color:white;border:0;
+  padding:13px 24px;cursor:pointer;
+  font:inherit;border-radius:4px;margin-top:12px;
+}
+.hero button:hover,.action:hover {background:#632b22}
+main {max-width:1100px;margin:auto;padding:35px 20px}
+.section {display:none}
+.section.active {display:block}
+h2 {
+  color:var(--red);font-size:30px;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:10px;
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;margin:25px 0;
+}
+.card {
+  background:var(--light);
+  border:1px solid #c7b38c;
+  border-radius:5px;padding:22px;
+  box-shadow:0 3px 10px #4c382014;
+}
+.card h3 {color:var(--red)}
+.latin {font-size:23px;font-style:italic;color:var(--red)}
+.small {color:#756552;font-size:14px}
+input,select {
+  padding:11px;border:1px solid #b8a47e;
+  background:#fffdf7;font:inherit;
+  max-width:100%;border-radius:3px;
+}
+.result {
+  margin-top:15px;padding:15px;
+  background:#e8ddc3;border-left:4px solid var(--gold);
+  min-height:45px;
+}
+.question {margin:20px 0;padding:15px;background:#fff9ec}
+.option {
+  display:block;width:100%;text-align:left;
+  margin:8px 0;padding:12px;
+  border:1px solid #c7b38c;background:white;
+  cursor:pointer;font:inherit;
+}
+.option:hover {background:#eee1c5}
+footer {
+  background:#30251b;color:#e8d9bc;
+  text-align:center;padding:28px;margin-top:40px;
+}
+@media(max-width:600px) {
+  header {justify-content:center}
+  nav {justify-content:center}
+  .hero {padding:65px 15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">LINGUA LATINA</div>
+  <nav>
+    <button onclick="show('home')">Home</button>
+    <button onclick="show('lessons')">Lessons</button>
+    <button onclick="show('tutor')">Tutor</button>
+    <button onclick="show('practice')">Practice</button>
+    <button onclick="show('world')">Roman World</button>
+  </nav>
+</header>
+
+<div id="home" class="section active">
+  <div class="hero">
+    <h1>Salve!</h1>
+    <p>A Journey into the World of Ancient Rome</p>
+    <p>从零开始，探索拉丁语的世界。</p>
+    <button onclick="show('lessons')">Begin Your Journey</button>
+  </div>
+  <main>
+    <h2>Welcome to Latin</h2>
+    <p>
+      Latin was the language of ancient Rome.
+      Today, it remains an important language
+      for understanding history, literature and culture.
+    </p>
+    <div class="cards">
+      <div class="card">
+        <h3>📜 Lessons</h3>
+        <p>Learn Latin alphabet, vocabulary and grammar.</p>
+        <button class="action" onclick="show('lessons')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>🏛 Tutor</h3>
+        <p>Ask questions and explore Latin grammar.</p>
+        <button class="action" onclick="show('tutor')">Ask Tutor</button>
+      </div>
+      <div class="card">
+        <h3>✍ Practice</h3>
+        <p>Test your knowledge with short exercises.</p>
+        <button class="action" onclick="show('practice')">Start</button>
+      </div>
+      <div class="card">
+        <h3>🏺 Roman World</h3>
+        <p>Discover everyday life in ancient Rome.</p>
+        <button class="action" onclick="show('world')">Explore</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<main id="lessons" class="section">
+  <h2>📜 Latin Lessons | 拉丁语课程</h2>
+  <div class="card">
+    <h3>Lesson 1: Latin Alphabet</h3>
+    <p>拉丁语字母与英语字母有共同的历史来源。</p>
+    <p class="latin">A B C D E F G H I K L M N O P Q R S T V X Y Z</p>
+    <p>古典拉丁语书写中，I 和 V 也可表示元音。</p>
+    <p class="small">中文提示：古典拉丁语通常不把 J、U、W 作为独立字母。</p>
+  </div>
+  <div class="card">
+    <h3>Lesson 2: Nouns | 名词</h3>
+    <p>Latin nouns have gender, number and case.</p>
+    <p>拉丁语名词有性、数和格。</p>
+    <p class="latin">puella = girl / 女孩</p>
+    <p class="latin">puellae = of the girl / 女孩的</p>
+    <p class="small">示例：puella 是第一变格阴性名词的主格单数。</p>
+  </div>
+  <div class="card">
+    <h3>Lesson 3: Verbs | 动词</h3>
+    <p>Latin verbs change their forms according to person and number.</p>
+    <p class="latin">amo = I love</p>
+    <p class="latin">amas = you love</p>
+    <p class="latin">amat = he/she loves</p>
+  </div>
+  <div class="card">
+    <h3>Lesson 4: Simple Sentences</h3>
+    <p class="latin">Puella rosam amat.</p>
+    <p>The girl loves the rose.</p>
+    <p>女孩喜欢玫瑰。</p>
+  </div>
+</main>
+
+<main id="tutor" class="section">
+  <h2>🏛 Latin Tutor | 拉丁语智能导师</h2>
+  <p>输入一个基础拉丁语单词，查看示范讲解。</p>
+  <div class="card">
+    <input id="word" placeholder="Try: amo, puella, rosa">
+    <button class="action" onclick="explain()">Explain</button>
+    <div id="explanation" class="result">
+      Your explanation will appear here.
+    </div>
+    <p class="small">
+      教学演示：本版本使用预设知识库，不是真正的 AI 对话。
+    </p>
+  </div>
+</main>
+
+<main id="practice" class="section">
+  <h2>✍ Latin Practice | 互动练习</h2>
+  <div class="card">
+    <p id="qnumber" class="small">Question 1</p>
+    <h3 id="question">What does amo mean?</h3>
+    <div id="options"></div>
+    <div id="feedback" class="result">Choose an answer.</div>
+    <button class="action" onclick="nextQuestion()">Next Question</button>
+    <p id="score">Score: 0</p>
+  </div>
+</main>
+
+<main id="world" class="section">
+  <h2>🏺 Roman World | 古罗马情境</h2>
+  <div class="card">
+    <h3>At the Roman Forum | 在古罗马广场</h3>
+    <p class="small">Imagine that you are visiting ancient Rome.</p>
+    <p><b>Marcus:</b> Salvē! Quid agis?</p>
+    <p>你好！你怎么样？</p>
+    <p><b>Julia:</b> Salvē! Bene valeō.</p>
+    <p>你好！我很好。</p>
+    <p><b>Marcus:</b> Quō vadis?</p>
+    <p>你要去哪里？</p>
+    <p><b>Julia:</b> Ad forum eō.</p>
+    <p>我去广场。</p>
+  </div>
+  <div class="card">
+    <h3>Useful Expressions | 常用表达</h3>
+    <p class="latin">Salvē! — Hello!</p>
+    <p class="latin">Valē! — Goodbye!</p>
+    <p class="latin">Grātiās tibi agō. — Thank you.</p>
+    <p class="latin">Quid est nōmen tibi? — What is your name?</p>
+  </div>
+</main>
+
+<footer>
+  <p>LINGUA LATINA</p>
+  <p>Lingua Latina per saecula vivit.</p>
+  <p class="small">Latin lives through the centuries.</p>
+</footer>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s =>
+    s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+const dictionary = {
+  amo: "amo 是动词 amare（爱）的第一人称单数现在时，意思是 I love（我爱）。",
+  puella: "puella 是第一变格阴性名词，主格单数，意思是 girl（女孩）。",
+  rosa: "rosa 是第一变格阴性名词，主格单数，意思是 rose（玫瑰）。",
+  est: "est 来自动词 esse（是），第三人称单数现在时，意思是 he/she/it is。",
+  sum: "sum 来自动词 esse（是），第一人称单数现在时，意思是 I am。"
+};
+
+function explain() {
+  const word = document.getElementById('word').value.trim().toLowerCase();
+  const answer = dictionary[word] ||
+    "暂时没有收录这个词。请尝试 amo、puella、rosa、est 或 sum。";
+  document.getElementById('explanation').textContent = answer;
+}
+
+const questions = [
+  {
+    q:"What does 'puella' mean?",
+    a:["Boy","Girl","Book"],
+    correct:1,
+    explanation:"Puella means girl（女孩）。"
+  },
+  {
+    q:"What does 'amo' mean?",
+    a:["I love","I see","I hear"],
+    correct:0,
+    explanation:"Amo means I love（我爱）。"
+  },
+  {
+    q:"Which word means 'rose'?",
+    a:["Liber","Rosa","Puer"],
+    correct:1,
+    explanation:"Rosa means rose（玫瑰）。"
+  },
+  {
+    q:"What does 'sum' mean?",
+    a:["I am","You are","He is"],
+    correct:0,
+    explanation:"Sum means I am（我是）。"
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('qnumber').textContent =
+    "Question " + (current+1) + " / " + questions.length;
+  document.getElementById('question').textContent = q.q;
+  document.getElementById('feedback').textContent = "Choose an answer.";
+  document.getElementById('options').innerHTML = "";
+  answered = false;
+
+  q.a.forEach((item,index) => {
+    const button = document.createElement('button');
+    button.className = 'option';
+    button.textContent = item;
+    button.onclick = () => checkAnswer(index);
+    document.getElementById('options').appendChild(button);
+  });
+}
+
+function checkAnswer(index) {
+  if(answered) return;
+  answered = true;
+  const q = questions[current];
+  if(index === q.correct) {
+    score++;
+    document.getElementById('feedback').textContent =
+      "✓ Correct! " + q.explanation;
+  } else {
+    document.getElementById('feedback').textContent =
+      "✗ Not quite. " + q.explanation;
+  }
+  document.getElementById('score').textContent = "Score: " + score;
+}
+
+function nextQuestion() {
+  current++;
+  if(current >= questions.length) {
+    document.getElementById('question').textContent =
+      "Congratulations! You have finished the quiz.";
+    document.getElementById('options').innerHTML = "";
+    document.getElementById('feedback').textContent =
+      "Your final score: " + score + " / " + questions.length;
+    document.getElementById('qnumber').textContent = "Quiz completed";
+    current = -1;
+    score = 0;
+    document.getElementById('score').textContent = "Score: 0";
+    return;
+  }
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
