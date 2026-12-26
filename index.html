@@ -86,6 +86,14 @@ input,select {
   background:#e8ddc3;border-left:4px solid var(--gold);
   min-height:45px;
 }
+table {width:100%;border-collapse:collapse;margin:15px 0;background:#fffdf7}
+th,td {border:1px solid #c7b38c;padding:9px;text-align:left}
+th {background:#e8ddc3;color:var(--red)}
+.lesson-note {background:#f0e5ce;border-left:4px solid var(--gold);padding:12px 15px;margin:14px 0}
+@media(max-width:600px) {
+  table {font-size:13px}
+  th,td {padding:6px}
+}
 .question {margin:20px 0;padding:15px;background:#fff9ec}
 .option {
   display:block;width:100%;text-align:left;
@@ -222,6 +230,50 @@ footer {
       记忆：-o, -s, -t, -mus, -tis, -nt。
     </p>
   </div>
+
+  <div class="card">
+    <h3>Lesson 7: The Accusative Case | 宾格</h3>
+    <p>宾格常用来表示动词的直接宾语，也就是动作直接作用的对象。</p>
+    <p class="latin">Puella rosam amat.</p>
+    <p>The girl loves the rose. | 女孩喜欢玫瑰。</p>
+    <div class="lesson-note">
+      <strong>句子分析：</strong><br>
+      Puella：主格单数，表示动作的执行者，“女孩”。<br>
+      rosam：宾格单数，表示动作的对象，“玫瑰”。<br>
+      amat：第三人称单数现在时，“爱／喜欢”。
+    </div>
+    <p>第一变格名词的宾格词尾：</p>
+    <table>
+      <tr><th>Number 数</th><th>Ending 词尾</th><th>Example 示例</th></tr>
+      <tr><td>Singular 单数</td><td>-am</td><td>puellam</td></tr>
+      <tr><td>Plural 复数</td><td>-as</td><td>puellas</td></tr>
+    </table>
+    <p class="latin">Puella aquam portat.</p>
+    <p>The girl carries water. | 女孩拿着水。</p>
+    <p class="small">提示：aquam 是 aqua（水）的宾格单数。判断主语和宾语时，要看词尾，不要只依赖英语语序。</p>
+  </div>
+
+  <div class="card">
+    <h3>Lesson 8: First Conjugation Verbs | 第一变位动词</h3>
+    <p>第一变位动词的不定式通常以 <strong>-āre</strong> 结尾，例如 amāre（爱）。</p>
+    <p>以 amāre 为例，其现在时主动语态如下：</p>
+    <table>
+      <tr><th>Person 人称</th><th>Latin 拉丁语</th><th>English 英语</th></tr>
+      <tr><td>1st singular</td><td>amō</td><td>I love</td></tr>
+      <tr><td>2nd singular</td><td>amās</td><td>you love</td></tr>
+      <tr><td>3rd singular</td><td>amat</td><td>he / she loves</td></tr>
+      <tr><td>1st plural</td><td>amāmus</td><td>we love</td></tr>
+      <tr><td>2nd plural</td><td>amātis</td><td>you (plural) love</td></tr>
+      <tr><td>3rd plural</td><td>amant</td><td>they love</td></tr>
+    </table>
+    <div class="lesson-note">
+      <strong>现在时词尾：</strong> -ō, -ās, -at, -āmus, -ātis, -ant。<br>
+      注意：第一人称单数 amō 的词干元音和其他人称形式不同。
+    </div>
+    <p class="latin">Servus laborat.</p>
+    <p>The slave works. | 奴隶工作。</p>
+    <p class="small">laborāre = 工作；laborat = 他／她工作（第三人称单数现在时）。</p>
+  </div>
 </main>
 
 <main id="tutor" class="section">
@@ -293,7 +345,13 @@ const dictionary = {
   puella: "puella 是第一变格阴性名词，主格单数，意思是 girl（女孩）。",
   rosa: "rosa 是第一变格阴性名词，主格单数，意思是 rose（玫瑰）。",
   est: "est 来自动词 esse（是），第三人称单数现在时，意思是 he/she/it is。",
-  sum: "sum 来自动词 esse（是），第一人称单数现在时，意思是 I am。"
+  sum: "sum 来自动词 esse（是），第一人称单数现在时，意思是 I am。",
+  puellam: "puellam 是 puella（女孩）的宾格单数，常作直接宾语。词尾 -am 是第一变格名词宾格单数的标志。",
+  puellas: "puellas 是 puella（女孩）的宾格复数，词尾 -as 表示第一变格宾格复数。",
+  amamus: "amāmus 来自动词 amāre（爱），第一人称复数现在时，意思是 we love（我们爱）。",
+  amatis: "amātis 来自动词 amāre（爱），第二人称复数现在时，意思是 you all love（你们爱）。",
+  amant: "amant 来自动词 amāre（爱），第三人称复数现在时，意思是 they love（他们爱）。",
+  laborat: "laborat 来自动词 laborāre（工作），第三人称单数现在时，意思是 he/she works（他／她工作）。"
 };
 
 function explain() {
@@ -327,6 +385,36 @@ const questions = [
     a:["I am","You are","He is"],
     correct:0,
     explanation:"Sum means I am（我是）。"
+  },
+  {
+    q:"In 'Puella rosam amat', which word is the direct object?",
+    a:["Puella","rosam","amat"],
+    correct:1,
+    explanation:"Rosam 是 rosa 的宾格单数，表示动作的对象。"
+  },
+  {
+    q:"What is the accusative singular of puella?",
+    a:["puellae","puellam","puellarum"],
+    correct:1,
+    explanation:"第一变格名词宾格单数通常以 -am 结尾：puellam。"
+  },
+  {
+    q:"What does amamus mean?",
+    a:["I love","We love","They love"],
+    correct:1,
+    explanation:"Amāmus 是第一人称复数现在时，意思是 we love。"
+  },
+  {
+    q:"Which is the 3rd person plural form of amare?",
+    a:["amat","amatis","amant"],
+    correct:2,
+    explanation:"Amant 是第三人称复数现在时，意思是 they love。"
+  },
+  {
+    q:"What is the infinitive form of laborat?",
+    a:["laborare","laboramus","laborant"],
+    correct:0,
+    explanation:"Laborat 来自动词 laborāre，意思是工作。"
   }
 ];
 
@@ -368,6 +456,7 @@ function checkAnswer(index) {
 }
 
 function nextQuestion() {
+  if(current === -1) { current = 0; score = 0; document.getElementById("score").textContent = "Score: 0"; renderQuestion(); return; }
   current++;
   if(current >= questions.length) {
     document.getElementById('question').textContent =
@@ -376,6 +465,7 @@ function nextQuestion() {
     document.getElementById('feedback').textContent =
       "Your final score: " + score + " / " + questions.length;
     document.getElementById('qnumber').textContent = "Quiz completed";
+    document.getElementById('feedback').textContent += " Click Next Question to try again.";
     current = -1;
     score = 0;
     document.getElementById('score').textContent = "Score: 0";
