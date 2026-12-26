@@ -298,7 +298,7 @@ footer {
     <h3 id="question">What does amo mean?</h3>
     <div id="options"></div>
     <div id="feedback" class="result">Choose an answer.</div>
-    <button class="action" onclick="nextQuestion()">Next Question</button>
+    <button id="nextButton" class="action" onclick="nextQuestion()">Next Question</button>
     <p id="score">Score: 0</p>
   </div>
 </main>
@@ -456,7 +456,7 @@ function checkAnswer(index) {
 }
 
 function nextQuestion() {
-  if(current === -1) { current = 0; score = 0; document.getElementById("score").textContent = "Score: 0"; renderQuestion(); return; }
+  if(current === -1) { current = 0; score = 0; document.getElementById("score").textContent = "Score: 0"; document.getElementById("nextButton").textContent = "Next Question"; renderQuestion(); return; }
   current++;
   if(current >= questions.length) {
     document.getElementById('question').textContent =
@@ -465,6 +465,7 @@ function nextQuestion() {
     document.getElementById('feedback').textContent =
       "Your final score: " + score + " / " + questions.length;
     document.getElementById('qnumber').textContent = "Quiz completed";
+    document.getElementById('nextButton').textContent = "Try Again | 再测一次";
     document.getElementById('feedback').textContent += " Click Next Question to try again.";
     current = -1;
     // Keep the final score visible until the learner starts a new quiz.
