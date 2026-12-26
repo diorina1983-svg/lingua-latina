@@ -467,8 +467,8 @@ function nextQuestion() {
     document.getElementById('qnumber').textContent = "Quiz completed";
     document.getElementById('feedback').textContent += " Click Next Question to try again.";
     current = -1;
-    score = 0;
-    document.getElementById('score').textContent = "Score: 0";
+    // Keep the final score visible until the learner starts a new quiz.
+    document.getElementById('score').textContent = "Score: " + score;
     return;
   }
   renderQuestion();
